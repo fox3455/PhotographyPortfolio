@@ -7,7 +7,7 @@ import exifr from 'https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.esm.mjs';
 import { exifTemplate } from './exifTemplate.mjs';
 
 // Raw EXIF names → names shown on the site.
-const CAMERA_NAMES = { 'ILCE-7M3': 'Sony A7 III', 'ILCE-7CM2': 'Sony A7C II', 'SONY ILCE-7CM2': 'Sony A7C II', 'Apple iPhone 16 Pro Max': 'iPhone 16 Pro Max' };
+const CAMERA_NAMES = { 'ILCE-7M3': 'Sony A7 III', 'SONY ILCE-7M3': 'Sony A7 III', 'ILCE-7CM2': 'Sony A7C II', 'SONY ILCE-7CM2': 'Sony A7C II', 'Apple iPhone 16 Pro Max': 'iPhone 16 Pro Max' };
 const LENS_NAMES = { 'FE 35mm F1.8': 'FE 35mm f/1.8', 'FE 28mm F2': 'FE 28mm f/2', 'Main Camera 6.765mm': 'Main camera 6.765mm', 'iPhone 16 Pro Max back triple camera 6.765mm f/1.78': 'Main camera 6.765mm' };
 
 function formatShutter(t) {

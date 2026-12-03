@@ -24,6 +24,10 @@ export const PHOTOS = [
   { file: 'hcs-04.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — ODST ready to deploy' },
   { file: 'hcs-05.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — No one escapes the Flood' },
   { file: 'hcs-06.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Nugget coaches the team' },
+  { file: 'hcs-07.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Locked in' },
+  { file: 'hcs-08.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Warming up' },
+  { file: 'hcs-09.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Dialed in for the match' },
+  { file: 'hcs-10.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Looking for instructions' },
 
   { file: 'comiccon-01.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con Winter, 2025 — Snowies' },
   { file: 'comiccon-02.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con Winter, 2025 — Not so happy hour' },
