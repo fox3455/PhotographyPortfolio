@@ -54,7 +54,7 @@
 .dropdown {
   position: absolute;
   top: calc(100% + 12px);
-  left: -12px;
+  left: 50%; /* centered under its link, with translate -50% */
   z-index: 60;
   min-width: 240px;
   margin: 0;
@@ -68,7 +68,7 @@
   /* hidden in a way that can animate (display: none can't fade) */
   visibility: hidden;
   opacity: 0;
-  translate: 0 -6px;
+  translate: -50% -6px;
   transition:
     opacity var(--transition),
     translate var(--transition),
@@ -89,7 +89,7 @@
 .has-dropdown:focus-within .dropdown {
   visibility: visible;
   opacity: 1;
-  translate: 0 0;
+  translate: -50% 0;
 }
 
 .nav-links .dropdown a {
@@ -109,8 +109,35 @@
   color: var(--color-accent);
 }
 
-@media (max-width: 700px) {
-  .nav {
+/* About & Contact drop-down: icon in front of each link */
+.dropdown-contact {
+  min-width: 200px;
+}
+
+.nav-links .dropdown-contact a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links .dropdown-contact a::before {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor; /* icon takes the link's colour */
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.dropdown-contact a[href*="instagram"] {
+  --icon: url("../images/icons/instagram.svg");
+}
+
+.dropdown-contact a[href*="twitter"] {
+  --icon: url("../images/icons/x.svg");
+}
+
+@media (max-width: 700px) {  .nav {
     height: 64px;
     padding: 0 16px;
   }
@@ -202,6 +229,12 @@
 
   .dropdown::before {
     display: none;
+  }
+
+  /* The centering shift is for the desktop pop-up only */
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown {
+    translate: none;
   }
 
   .nav-links .dropdown a {

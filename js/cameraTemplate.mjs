@@ -25,11 +25,28 @@ async function getLenses() {
 }
 
 function bodyTemplate(info) {
-    return `
-        <li><span>Camera bodies: </span><span>${info.Brand} ${info.Model}</span></li>
-        <li><span>Year: </span><span>${info.Year ?? '—'}</span></li>
-        <li><span>Sensor: </span><span>${info['Sensor type'] ?? '—'}</span></li>
-        <li><span>Megapixels: </span><span>${info['Total megapixels'] ?? '—'}</span></li>`;
+  const name = `${info.Brand} ${info.Model}`;
+  const spec = (label, value) => `<dt>${label}</dt><dd>${value ?? '—'}</dd>`;
+  return `
+    <li class="camera" tabindex="0">
+      <div class="camera-head">
+        <span>${name}</span>
+        <span>${info.Year ?? '—'}</span>
+      </div>
+      <div class="camera-details">
+        <div class="camera-details-inner">
+          <img src="${info.image_file}" alt="${name} camera" loading="lazy" width="600" height="400">
+          <dl class="camera-specs">
+            ${spec('Sensor', info['Sensor type'])}
+            ${spec('Megapixels', info['Total megapixels'])}
+            ${spec('ISO', info.ISO)}
+            ${spec('Max shutter', info['Max. shutter speed'])}
+            ${spec('Video', info['Max. video resolution'])}
+            ${spec('Weight', info.Weight)}
+          </dl>
+        </div>
+      </div>
+    </li>`;
 }
 
 export function cameraInfoTemplate(bodies, lenses, lighting) {
@@ -52,6 +69,8 @@ export async function renderCameraInfo(cameraNames, lighting = 'Off-camera flash
       return;
     }
     container.innerHTML = cameraInfoTemplate(bodies, lenses, lighting);
+    // Hide a camera photo that fails to load instead of showing a broken image.
+    container.querySelectorAll('.camera img').forEach((img) => img.addEventListener('error', () => img.remove()));
   } catch (err) {
     console.error(err);
     container.textContent = 'Gear list is unavailable right now.';

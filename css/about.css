@@ -204,3 +204,166 @@
     transition: none;
   }
 }
+
+/* Portrait: hover to enlarge (desktop with a mouse only) */
+@media (hover: hover) and (min-width: 900px) {
+  .about-portrait {
+    z-index: 5;
+  }
+
+  .about-portrait img {
+    cursor: zoom-in;
+    transform-origin: top left;
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .about-portrait img:hover {
+    transform: scale(1.4);
+    border-color: var(--color-accent);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-portrait img {
+    transition: none;
+  }
+}
+/**************************************************
+ * Gear: one row per camera. Hover or keyboard focus
+ * slides open a panel with the camera's photo and specs.
+ **************************************************/
+.about-list .camera {
+  display: block;
+  padding: 0;
+  cursor: default;
+}
+
+.about-list .camera:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.camera-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.about-list .camera-head span:first-child {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  transition: color var(--transition);
+}
+
+.about-list .camera-head span:last-child {
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.about-list .camera:hover .camera-head span:first-child,
+.about-list .camera:focus-within .camera-head span:first-child {
+  color: var(--color-accent);
+}
+
+/* The panel: a one-row grid that animates from 0fr (closed) to 1fr (open) */
+.camera-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms ease;
+}
+
+.camera:hover .camera-details,
+.camera:focus-within .camera-details {
+  grid-template-rows: 1fr;
+}
+
+.camera-details-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+/* Photo on the left, specs on the right, only when there is a photo */
+.camera-details-inner:has(img) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.camera-details img {
+  width: 100%;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 350ms ease,
+    scale 350ms ease;
+}
+
+.camera:hover .camera-details img,
+.camera:focus-within .camera-details img {
+  opacity: 1;
+  scale: 1;
+}
+
+.camera-specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+.camera-specs dt {
+  color: var(--color-muted);
+}
+
+.camera-specs dd {
+  margin: 0;
+}
+
+/* Touch screens can't hover: show every camera opened */
+@media (hover: none) {
+  .camera-details {
+    grid-template-rows: 1fr;
+  }
+  .camera-details img {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Narrow screens: photo above the specs */
+@media (max-width: 500px) {
+  .camera-details-inner:has(img) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera-details,
+  .camera-details img,
+  .about-list .camera-head span:first-child {
+    transition: none;
+  }
+}
+/* Hover intent: only open after the mouse rests on a camera for a moment */
+.camera:hover .camera-details {
+  transition-delay: 300ms;
+}
+
+.camera:hover .camera-details img {
+  transition-delay: 300ms;
+}
