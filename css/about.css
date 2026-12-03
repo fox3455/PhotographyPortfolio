@@ -52,7 +52,8 @@
   justify-content: space-between;
   gap: 4px 16px;
   padding: 10px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-line) 40%, transparent);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-line) 40%, transparent);
 }
 
 .about-list li span:first-child {
@@ -165,7 +166,7 @@
 
 /* Only flag a field after the visitor has interacted with it. */
 .contact-form :is(input, select, textarea):user-invalid {
-  border-color: #e5484d;
+  border-color: var(--color-error);
 }
 
 .contact-form button {
