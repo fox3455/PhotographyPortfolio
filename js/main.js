@@ -10,6 +10,7 @@ import { initCarousel } from './carousel.mjs';
 import { initGallery } from './gallery.mjs';
 import { renderCameraInfo } from './cameraTemplate.mjs';
 import { initContactForm } from './formspreeTemplate.mjs';
+import { initToasts } from './toast.mjs';
 
 document.addEventListener('DOMContentLoaded', () => {
   setYear();
@@ -19,5 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initGallery();      // renders the gallery tiles first…
   initScrollReveal(); // …so reveal can observe them (runs once per page)
   renderCameraInfo(['a7C II', 'Alpha A7 III'], 'Event lighting');
+  initToasts();
   initContactForm();
 });

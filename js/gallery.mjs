@@ -3,7 +3,7 @@
 // filters (synced with ?event= in the URL), and the lightbox viewer.
 // ---------------------------------------------------------------------------
 
-import { PHOTOS, CATEGORIES } from './data.mjs';
+import { PHOTOS, CATEGORIES, GROUPS } from './data.mjs';
 import { getExif } from './exif.mjs';
 import { exifTemplate } from './exifTemplate.mjs';
 
@@ -66,14 +66,17 @@ function initFilters(grid) {
   if (!filterBar) return;
   const available = renderFilters(filterBar);
 
-  const applyFilter = (cat) => {
+  // `cats` is 'all' or an array of category keys, e.g. ['comiccon', 'dreamhack'].
+  const applyFilter = (cats) => {
+    const list = cats === 'all' ? ['all'] : [].concat(cats); // a single string becomes an array too
     filterBar.querySelectorAll('.filter-btn').forEach((b) => {
-      const isActive = b.dataset.filter === cat;
+      const isActive = list.includes(b.dataset.filter);
       b.classList.toggle('active', isActive);
       b.setAttribute('aria-pressed', isActive);
     });
     grid.querySelectorAll('.gallery-item').forEach((item) => {
-      item.style.display = cat === 'all' || item.dataset.category === cat ? '' : 'none';
+      const show = cats === 'all' || list.includes(item.dataset.category);
+      item.style.display = show ? '' : 'none';
     });
   };
 
@@ -93,7 +96,8 @@ function initFilters(grid) {
   // Read ?event=... from the URL (e.g. links from the home page cards).
   // Unknown, empty, or missing values fall back to "all".
   const requested = new URLSearchParams(location.search).get('event');
-  applyFilter(available.includes(requested) ? requested : 'all');
+  const cats = (GROUPS[requested] ?? [requested]).filter((c) => available.includes(c));
+  applyFilter(cats.length ? cats : 'all');
 }
 
 function initLightbox(grid) {
@@ -104,11 +108,22 @@ function initLightbox(grid) {
   const lightboxSub = lightbox.querySelector('.cap-sub');
   const lightboxExif = lightbox.querySelector('[data-lightbox-exif]');
   const closeBtn = lightbox.querySelector('.lightbox-close');
-  let opener = null; // the tile button that opened the lightbox, to return focus to
+  const prevBtn = lightbox.querySelector('.lightbox-nav.prev');
+  const nextBtn = lightbox.querySelector('.lightbox-nav.next');
+  let current = null; // the .gallery-item whose photo is showing
 
-  grid.addEventListener('click', async (e) => {
-    const item = e.target.closest('.gallery-item');
-    if (!item || item.classList.contains('img-missing')) return;
+  const isOpen = () => lightbox.classList.contains('open');
+
+  // Tiles the arrows can move between: only those shown by the current
+  // filter, in grid order, skipping any whose image failed to load.
+  const visibleItems = () =>
+    [...grid.querySelectorAll('.gallery-item')].filter(
+      (item) => item.style.display !== 'none' && !item.classList.contains('img-missing')
+    );
+
+  // Fills the lightbox with one tile's photo, caption and EXIF.
+  async function showPhoto(item) {
+    current = item;
     const photo = PHOTOS[Number(item.dataset.index)];
     const { title, sub } = splitCaption(photo.caption);
 
@@ -118,25 +133,59 @@ function initLightbox(grid) {
     lightboxSub.textContent = sub;
     lightboxExif.innerHTML = '';
 
-    opener = e.target.closest('button');
-    lightbox.classList.add('open');
-    closeBtn.focus();
-
-    // Load EXIF after opening so the photo appears immediately.
+    // Load EXIF after showing so the photo appears immediately.
     const src = lightboxImg.src;
     const exif = await getExif(src);
-    // Only render if the same photo is still open (user may have moved on).
-    if (exif && lightboxImg.src === src && lightbox.classList.contains('open')) {
+    // Only render if the same photo is still showing (user may have moved on).
+    if (exif && lightboxImg.src === src && isOpen()) {
       lightboxExif.innerHTML = exifTemplate(exif);
     }
+  }
+
+  // dir = -1 (previous) or 1 (next); wraps around at both ends.
+  function step(dir) {
+    const items = visibleItems();
+    if (items.length < 2) return;
+    const i = items.indexOf(current);
+    showPhoto(items[(i + dir + items.length) % items.length]);
+  }
+
+  grid.addEventListener('click', (e) => {
+    const item = e.target.closest('.gallery-item');
+    if (!item || item.classList.contains('img-missing')) return;
+    const single = visibleItems().length < 2;
+    prevBtn.hidden = single;
+    nextBtn.hidden = single;
+    showPhoto(item);
+    lightbox.classList.add('open');
+    closeBtn.focus();
   });
 
   function close() {
-    if (!lightbox.classList.contains('open')) return;
+    if (!isOpen()) return;
     lightbox.classList.remove('open');
-    opener?.focus();
+    // Return focus to the tile of the photo the visitor ended on.
+    current?.querySelector('.gallery-open')?.focus();
   }
+
   closeBtn.addEventListener('click', close);
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  });
+
+  // Touch swipe (same approach as the home carousel).
+  let startX = 0;
+  lightbox.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+  lightbox.addEventListener('touchend', (e) => {
+    if (!isOpen()) return;
+    const delta = e.changedTouches[0].clientX - startX;
+    if (Math.abs(delta) > 40) step(delta < 0 ? 1 : -1);
+  });
 }

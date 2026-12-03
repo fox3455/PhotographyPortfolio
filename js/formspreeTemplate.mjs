@@ -4,6 +4,8 @@
 // ---------------------------------------------------------------------------
 
 
+import { showToast } from './toast.mjs';
+
 const DRAFT_KEY = 'contactDraft';
 const LAST_KEY = 'contactLast';
 
@@ -107,13 +109,13 @@ export function initContactForm() {
     welcome.hidden = false;
   }
 
-  const status = form.querySelector('#form-status');
   const button = form.querySelector('button[type="submit"]');
+  const buttonLabel = button.textContent;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); // stop the normal page navigation
     button.disabled = true;
-    status.textContent = 'Sending…';
+    button.textContent = 'Sending…';
 
     try {
       const response = await fetch(form.action, {
@@ -127,12 +129,16 @@ export function initContactForm() {
       save(LAST_KEY, { name, email, sentAt: Date.now() }); // Step 6 uses this
       localStorage.removeItem(DRAFT_KEY);
       form.reset();
-      status.textContent = `Thanks, ${name}! I'll get back to you soon.`;
+      showToast(`Thanks, ${name}! I'll get back to you soon.`);
     } catch (err) {
       console.error(err);
-      status.textContent = 'Something went wrong. Your message is saved, so try again, or email me directly.';
+      showToast('Something went wrong. Your message is saved, so try again, or email me directly.', {
+        type: 'error',
+        duration: 8000, // longer, so there is time to read it
+      });
     } finally {
       button.disabled = false;
+      button.textContent = buttonLabel;
     }
   });
 }

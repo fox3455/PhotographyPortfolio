@@ -164,3 +164,15 @@
   background: rgba(0,0,0,0.7);
   border-color: var(--color-accent);
 }
+
+/* Prev/next arrows reuse .carousel-arrow (css/style.css) */
+.lightbox .lightbox-nav {
+  z-index: 2; /* above the photo, level with the close button */
+}
+.lightbox .lightbox-nav[hidden] {
+  display: none; /* .carousel-arrow sets display:flex, which would beat [hidden] */
+}
+@media (max-width: 600px) {
+  .lightbox .lightbox-nav.prev { left: 8px; }
+  .lightbox .lightbox-nav.next { right: 8px; }
+}

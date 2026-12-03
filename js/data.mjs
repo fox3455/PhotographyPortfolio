@@ -12,28 +12,33 @@ export const CATEGORIES = {
   streetphotography: 'Street Photography',
 };
 
+export const GROUPS = {
+  community: ['comiccon', 'dreamhack'],
+  esports: ['hcs', 'dreamhack'],
+};
+
 export const PHOTOS = [
-  { file: 'hcs-01.jpg', category: 'hcs', caption: 'HCS Charlotte, 2023 — SuperCC closeup' },
-  { file: 'hcs-02.jpg', category: 'hcs', caption: 'HCS World Championship, 2025 — Trainer Frosty works Ron out' },
-  { file: 'hcs-03.jpg', category: 'hcs', caption: 'HCS World Championship, 2025 — Fallen shreds the guitar' },
-  { file: 'hcs-04.jpg', category: 'hcs', caption: 'HCS World Championship, 2024 — ODST ready to deploy' },
-  { file: 'hcs-05.jpg', category: 'hcs', caption: 'HCS World Championship, 2024 — No one escapes the Flood' },
-  { file: 'hcs-06.jpg', category: 'hcs', caption: 'HCS World Championship, 2024 — Nugget coaches the team' },
+  { file: 'hcs-01.jpg', category: 'hcs', group: 'esports', caption: 'HCS Charlotte, 2023 — SuperCC closeup' },
+  { file: 'hcs-02.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2025 — Trainer Frosty works Ron out' },
+  { file: 'hcs-03.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2025 — Fallen shreds the guitar' },
+  { file: 'hcs-04.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — ODST ready to deploy' },
+  { file: 'hcs-05.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — No one escapes the Flood' },
+  { file: 'hcs-06.jpg', category: 'hcs', group: 'esports', caption: 'HCS World Championship, 2024 — Nugget coaches the team' },
 
-  { file: 'comiccon-01.jpg', category: 'comiccon', caption: 'Comic-Con Winter, 2025 — Snowies' },
-  { file: 'comiccon-02.jpg', category: 'comiccon', caption: 'Comic-Con Winter, 2025 — Not so happy hour' },
+  { file: 'comiccon-01.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con Winter, 2025 — Snowies' },
+  { file: 'comiccon-02.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con Winter, 2025 — Not so happy hour' },
   // Uncomment each line below once its image is in images/gallery/.
-  // { file: 'comiccon-03.jpg', category: 'comiccon', caption: 'Comic-Con [City, Year] — Panel candid' },
-  // { file: 'comiccon-04.jpg', category: 'comiccon', caption: 'Comic-Con [City, Year] — Group cosplay' },
-  // { file: 'comiccon-05.jpg', category: 'comiccon', caption: 'Comic-Con [City, Year] — Artist alley' },
-  // { file: 'comiccon-06.jpg', category: 'comiccon', caption: 'Comic-Con [City, Year] — Detail shot' },
+  // { file: 'comiccon-03.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con [City, Year] — Panel candid' },
+  // { file: 'comiccon-04.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con [City, Year] — Group cosplay' },
+  // { file: 'comiccon-05.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con [City, Year] — Artist alley' },
+  // { file: 'comiccon-06.jpg', category: 'comiccon', group: 'community', caption: 'Comic-Con [City, Year] — Detail shot' },
 
-  // { file: 'dreamhack-01.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — Arena overview' },
-  // { file: 'dreamhack-02.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — Booth setup' },
-  // { file: 'dreamhack-03.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — Match point' },
-  // { file: 'dreamhack-04.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — LAN floor' },
-  // { file: 'dreamhack-05.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — Cosplay/community' },
-  // { file: 'dreamhack-06.jpg', category: 'dreamhack', caption: 'DreamHack [City, Year] — Award ceremony' },
+  { file: 'dreamhack-01.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack, 2026 — Noble Six, standing by' },
+  { file: 'dreamhack-02.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack, 2026 — Noble Six taking action' },
+  { file: 'dreamhack-03.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack, 2026 — ODST on duty' },
+  // { file: 'dreamhack-04.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack [City, Year] — LAN floor' },
+  // { file: 'dreamhack-05.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack [City, Year] — Cosplay/community' },
+  // { file: 'dreamhack-06.jpg', category: 'dreamhack', group: 'community', caption: 'DreamHack [City, Year] — Award ceremony' },
 
   { file: 'streetphotography-01.jpg', category: 'streetphotography', caption: 'Street Photography Stockholm, 2026 — Chao' },
   { file: 'streetphotography-02.jpg', category: 'streetphotography', caption: 'Street Photography Cookville, 2026 — Old as a fossil' },
