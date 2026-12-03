@@ -11,12 +11,16 @@ import { initGallery } from './gallery.mjs';
 import { renderCameraInfo } from './cameraTemplate.mjs';
 import { initContactForm } from './formspreeTemplate.mjs';
 import { initToasts } from './toast.mjs';
+import { initHeroVideo } from './heroVideo.mjs';
+import { initGalleryMusic } from './galleryMusic.mjs';
 
 document.addEventListener('DOMContentLoaded', () => {
   setYear();
   initNavToggle();
   initImageFallbacks();
   initCarousel();
+  initHeroVideo();
+  initGalleryMusic();
   initGallery();      // renders the gallery tiles first…
   initScrollReveal(); // …so reveal can observe them (runs once per page)
   renderCameraInfo(['a7C II', 'Alpha A7 III'], 'Event lighting');

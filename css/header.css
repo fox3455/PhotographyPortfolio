@@ -254,3 +254,8 @@
     transition: none;
   }
 }
+
+/* Email link (opens Gmail) in the contact drop-down: envelope icon */
+.dropdown-contact a[href*="mail.google.com"] {
+  --icon: url("../images/icons/mail.svg");
+}

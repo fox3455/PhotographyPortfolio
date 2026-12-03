@@ -85,3 +85,59 @@
     transform: none;
   }
 }
+
+/* Hero video: beside the text on wide screens, under the buttons on narrow
+   ones. Rounded corners and border match the carousel. */
+.hero-media {
+  position: relative;
+  margin-top: 40px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.hero-video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.hero-video-toggle:hover,
+.hero-video-toggle:focus-visible {
+  border-color: var(--color-accent);
+}
+.hero-video-toggle[hidden] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .hero .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: 48px;
+    align-content: center;
+  }
+  .hero .container > * {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .hero .container > .hero-media {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    justify-self: stretch;
+    margin-top: 0;
+  }
+}

@@ -35,13 +35,28 @@
  * Tiles stay clean: caption fades in on hover/focus.
  * Full caption + EXIF live in the lightbox.
  **************************************************/
+/* Flexbox instead of grid so a short last row is centered.
+   --cols sets how many photos fit per row; the media queries change it. */
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  --cols: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
   margin-bottom: 96px;
 }
 
+.gallery-item {
+  width: calc((100% - (var(--cols) - 1) * 16px) / var(--cols));
+}
+
+@media (min-width: 640px) {
+  .gallery-grid { --cols: 2; }
+}
+
+@media (min-width: 960px) {
+  .gallery-grid { --cols: 3; }
+}
 .gallery-item {
   position: relative;
   margin: 0;
@@ -175,4 +190,60 @@
 @media (max-width: 600px) {
   .lightbox .lightbox-nav.prev { left: 8px; }
   .lightbox .lightbox-nav.next { right: 8px; }
+}
+
+/* Gallery intro: "Let's get started" button, music on/off pill, music credit */
+.music-start,
+.music-toggle {
+  margin-top: 24px;
+}
+
+.music-toggle {
+  padding: 6px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.music-toggle[aria-pressed="true"] {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  border-color: var(--color-accent);
+}
+
+.page-header .music-credit {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.music-credit a {
+  color: var(--color-text);
+  text-underline-offset: 3px;
+}
+
+.music-credit a:hover,
+.music-credit a:focus-visible {
+  color: var(--color-accent);
+}
+
+/* .btn sets display, which would otherwise beat the hidden attribute */
+.music-start[hidden],
+.music-toggle[hidden],
+.music-credit[hidden] {
+  display: none;
+}
+
+/* Stop the scroll target from hiding under the sticky header */
+.filters {
+  scroll-margin-top: 120px;
 }
