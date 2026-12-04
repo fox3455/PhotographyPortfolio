@@ -49,7 +49,7 @@ function bodyTemplate(info) {
     </li>`;
 }
 
-export function cameraInfoTemplate(bodies, lenses, lighting) {
+function cameraInfoTemplate(bodies, lenses, lighting) {
     const bodyInfo = bodies.map(bodyTemplate).join('');
   return `<ul class="about-list">
         ${bodyInfo}
@@ -58,7 +58,7 @@ export function cameraInfoTemplate(bodies, lenses, lighting) {
       </ul>`;
 }
 
-export async function renderCameraInfo(cameraNames, lighting = 'Off-camera flash rig for booth/stage work') {
+export async function renderCameraInfo(cameraNames, lighting) {
   const container = document.querySelector('#camera-info');
   if (!container) return;
 

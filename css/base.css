@@ -98,3 +98,14 @@ img {
   opacity: 0.6;
   cursor: wait;
 }
+
+
+/* Keyboard focus: the same gold outline as the other buttons */
+.carousel-arrow:focus-visible,
+.carousel-dot:focus-visible,
+.hero-video-toggle:focus-visible,
+.music-toggle:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

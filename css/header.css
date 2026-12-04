@@ -1,7 +1,7 @@
 .nav {
   position: relative; /* anchors the mobile drop-down */
   height: 100px;
-  padding: 0 48px;
+  padding: 0; /* .container already sets the side spacing */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -137,9 +137,10 @@
   --icon: url("../images/icons/x.svg");
 }
 
-@media (max-width: 700px) {  .nav {
+@media (max-width: 700px) {
+  .nav {
     height: 64px;
-    padding: 0 16px;
+    padding: 0;
   }
 
   .brand {
@@ -258,4 +259,40 @@
 /* Email link (opens Gmail) in the contact drop-down: envelope icon */
 .dropdown-contact a[href*="mail.google.com"] {
   --icon: url("../images/icons/mail.svg");
+}
+/* Fox logo to the left of the site name (CSS only, so it's on every page) */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand::before {
+  content: "";
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: url("../images/fox_Orange_600.png") center / contain no-repeat;
+  transition: rotate var(--transition);
+}
+
+.brand:hover::before,
+.brand:focus-visible::before {
+  rotate: -8deg;
+}
+
+@media (max-width: 700px) {
+  .brand {
+    gap: 8px;
+  }
+  .brand::before {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand::before {
+    transition: none;
+  }
 }

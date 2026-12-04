@@ -12,7 +12,7 @@ import { renderCameraInfo } from './cameraTemplate.mjs';
 import { initContactForm } from './formspreeTemplate.mjs';
 import { initToasts } from './toast.mjs';
 import { initHeroVideo } from './heroVideo.mjs';
-import { initGalleryMusic } from './galleryMusic.mjs';
+import { initMusic } from './music.mjs';
 
 document.addEventListener('DOMContentLoaded', () => {
   setYear();
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initImageFallbacks();
   initCarousel();
   initHeroVideo();
-  initGalleryMusic();
+  initMusic();
   initGallery();      // renders the gallery tiles first…
   initScrollReveal(); // …so reveal can observe them (runs once per page)
   renderCameraInfo(['a7C II', 'Alpha A7 III'], 'Event lighting');

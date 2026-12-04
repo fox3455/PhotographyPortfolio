@@ -1,5 +1,5 @@
 .hero {
-  padding: 140px 0 80px;
+  padding: 72px 0 80px;
 }
 
 .hero h1 {
@@ -139,5 +139,32 @@
     align-self: center;
     justify-self: stretch;
     margin-top: 0;
+  }
+}
+
+/* Fox logo as a faint watermark behind the "Selected Work" heading */
+.section-heading {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-heading::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  translate: -50% -50%;
+  background: url("../images/fox_Orange_600.png") center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .section-heading::before {
+    width: 160px;
+    height: 160px;
   }
 }

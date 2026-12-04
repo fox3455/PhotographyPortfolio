@@ -118,7 +118,7 @@ function initLightbox(grid) {
   // filter, in grid order, skipping any whose image failed to load.
   const visibleItems = () =>
     [...grid.querySelectorAll('.gallery-item')].filter(
-      (item) => item.style.display !== 'none' && !item.classList.contains('img-missing')
+      (item) => item.style.display !== 'none'
     );
 
   // Fills the lightbox with one tile's photo, caption and EXIF.
@@ -152,7 +152,7 @@ function initLightbox(grid) {
 
   grid.addEventListener('click', (e) => {
     const item = e.target.closest('.gallery-item');
-    if (!item || item.classList.contains('img-missing')) return;
+    if (!item) return;
     const single = visibleItems().length < 2;
     prevBtn.hidden = single;
     nextBtn.hidden = single;

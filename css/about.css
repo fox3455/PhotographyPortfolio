@@ -367,3 +367,7 @@
 .camera:hover .camera-details img {
   transition-delay: 300ms;
 }
+/* Pull the music controls up closer to the page content */
+.about-layout:has(+ .music-controls) {
+  margin-bottom: 32px;
+}

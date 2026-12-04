@@ -5,10 +5,6 @@
   position: relative;
 }
 
-.photo-frame img {
-  display: block;
-}
-
 .exif {
   position: absolute;
   left: 0rem;

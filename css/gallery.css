@@ -4,8 +4,10 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin: 24px 0 32px;
+  scroll-margin-top: 120px; /* stops "Let's get started" scrolling it under the sticky header */
 }
 
 .filter-btn {
@@ -220,7 +222,7 @@
   border-color: var(--color-accent);
 }
 
-.page-header .music-credit {
+.music-credit {
   margin: 8px 0 0;
   font-size: 0.8rem;
   color: var(--color-muted);
@@ -243,7 +245,44 @@
   display: none;
 }
 
-/* Stop the scroll target from hiding under the sticky header */
-.filters {
-  scroll-margin-top: 120px;
+/* Music pill + credit, centered under the last photo */
+.music-controls {
+  margin-bottom: 96px;
+  text-align: center;
 }
+
+.music-controls .music-toggle {
+  margin-top: 0;
+}
+
+/* The grid's own bottom margin would push the controls too far down */
+.gallery-grid:has(+ .music-controls) {
+  margin-bottom: 32px;
+}
+
+/* Gallery heading: centered, with the fox logo as a faint watermark behind it.
+   body:has([data-filters]) limits this to the gallery page, because the About
+   page uses the same .page-header class. */
+body:has([data-filters]) .page-header {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+}
+
+body:has([data-filters]) .page-header p {
+  margin-inline: auto;
+}
+
+body:has([data-filters]) .page-header::before {
+  content: "";
+  position: absolute;
+  /* Fill the heading area: 8px below the header line at the top, and 8px above
+     the filter buttons at the bottom (they start 24px below this block).
+     "contain" keeps the fox's shape and makes it as big as that space allows. */
+  inset: 8px 0 -16px;
+  z-index: -1;
+  background: url("../images/fox_Orange_600.png") center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
