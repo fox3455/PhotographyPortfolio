@@ -371,3 +371,28 @@
 .about-layout:has(+ .music-controls) {
   margin-bottom: 32px;
 }
+
+/* Planet video fixed behind the About page, dimmed so text stays readable */
+.planet-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+  filter: brightness(0.3);
+}
+
+main:has(.planet-bg) h1,
+main:has(.planet-bg) h2,
+main:has(.planet-bg) p {
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
+}
+
+/* Reduced motion: no moving background */
+@media (prefers-reduced-motion: reduce) {
+  .planet-bg {
+    display: none;
+  }
+}
