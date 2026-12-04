@@ -71,6 +71,13 @@ export async function renderCameraInfo(cameraNames, lighting) {
     container.innerHTML = cameraInfoTemplate(bodies, lenses, lighting);
     // Hide a camera photo that fails to load instead of showing a broken image.
     container.querySelectorAll('.camera img').forEach((img) => img.addEventListener('error', () => img.remove()));
+    // Touchscreens: tap a camera to open it, tap again to close (one open at a time).
+    container.querySelectorAll('.camera').forEach((cam) => cam.addEventListener('click', () => {
+      if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+      const wasOpen = cam.classList.contains('open');
+      container.querySelectorAll('.camera.open').forEach((c) => c.classList.remove('open'));
+      cam.classList.toggle('open', !wasOpen);
+    }));
   } catch (err) {
     console.error(err);
     container.textContent = 'Gear list is unavailable right now.';

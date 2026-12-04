@@ -334,12 +334,21 @@
   margin: 0;
 }
 
-/* Touch screens can't hover: show every camera opened */
+/* Touchscreens: cameras start closed; tap to open, tap again to close */
 @media (hover: none), (pointer: coarse) {
-  .camera-details {
+  .camera:hover .camera-details,
+  .camera:focus-within .camera-details {
+    grid-template-rows: 0fr;
+  }
+  .camera:hover .camera-details img,
+  .camera:focus-within .camera-details img {
+    opacity: 0;
+    scale: 0.96;
+  }
+  .camera.open .camera-details {
     grid-template-rows: 1fr;
   }
-  .camera-details img {
+  .camera.open .camera-details img {
     opacity: 1;
     scale: 1;
   }
