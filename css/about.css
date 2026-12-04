@@ -335,7 +335,7 @@
 }
 
 /* Touch screens can't hover: show every camera opened */
-@media (hover: none) {
+@media (hover: none), (pointer: coarse) {
   .camera-details {
     grid-template-rows: 1fr;
   }
