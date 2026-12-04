@@ -23,7 +23,7 @@ export function initHeroVideo() {
   const start = () => setTimeout(() => {
     video.play()
       .then(() => { toggle.hidden = false; })
-      .catch((err) => console.warn('Hero video could not start:', err));
+      .catch((err) => { console.warn('Hero video could not start:', err); toggle.hidden = false; showState(false); });
   }, START_DELAY_MS);
 
   if (document.readyState === 'complete') start();
