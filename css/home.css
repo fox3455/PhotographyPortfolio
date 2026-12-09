@@ -119,6 +119,10 @@
 .hero-video-toggle:focus-visible {
   border-color: var(--color-accent);
 }
+/* The sound button sits just left of pause/play */
+.hero-video-sound {
+  right: 60px;
+}
 .hero-video-toggle[hidden] {
   display: none;
 }

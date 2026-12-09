@@ -2,8 +2,9 @@
 // 1. Every page: clicking a link to a page with music leaves a one-time note in
 //    sessionStorage, so that page knows the visitor just clicked through.
 // 2. That page then tries to start its music right away. Browsers decide whether
-//    that's allowed (Chrome usually is, Firefox and Safari usually aren't), so
-//    each page also has its own way to start it:
+//    that's allowed (Chrome usually is, Firefox and Safari usually aren't). If
+//    it's blocked, the music starts on the visitor's first click, tap or key
+//    press on the page. Each page also has its own way to start it:
 //    - Gallery: the "Let's get started" button (also scrolls to the photos)
 //    - About: the music pill under the page
 // 3. Once music plays, the pill turns it off and on, and the credit appears.
@@ -85,8 +86,25 @@ export function initMusic() {
     });
   };
 
+  // If the browser blocks the automatic start (Safari and Firefox usually do),
+  // start the music on the visitor's first click, tap or key press on this
+  // page instead: browsers allow sound once the visitor has done something.
+  // Clicks on links and on the music buttons are skipped, since those
+  // handle the music themselves.
+  const startOnFirstGesture = () => {
+    const events = ['click', 'keydown', 'touchend'];
+    const stop = () => events.forEach((type) => document.removeEventListener(type, onGesture, true));
+    function onGesture(e) {
+      if (!audio.paused) return stop();
+      if (e.target.closest?.('a, .music-toggle, .music-start')) return;
+      stop();
+      playMusic().catch(() => { /* still blocked: the manual controls stay */ });
+    }
+    events.forEach((type) => document.addEventListener(type, onGesture, true));
+  };
+
   if (takeNote() === currentPage()) {
-    playMusic().catch(() => { /* blocked by the browser: the manual controls stay */ });
+    playMusic().catch(startOnFirstGesture);
   }
 
   start?.addEventListener('click', () => {
